@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { getNames, getMeanAge } = require('../db/database.js');
+const { getNames, getMeanAge } = require('../db/database.js'); // Only loading needed functions
 
 // Root route path to called just using the mount path
 router.get('/', async (req, res) => {

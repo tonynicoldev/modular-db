@@ -1,19 +1,19 @@
-const mysql = require('mysql2/promise') // Load the promise lib
+const mysql = require('mysql2/promise'); // Load the promise lib
 let pool // pool has file scope
 
 function createConnectionPool() {
   const connectionObj = {
-    host: process.env.HOST_NAME,        
-    user: process.env.USER_NAME,             
-    password: process.env.PASSWORD,     
-    database: process.env.DATABASE,      
+    host: process.env.HOST_NAME,
+    user: process.env.USER_NAME,
+    password: process.env.PASSWORD,
+    database: process.env.DATABASE,
   }
 
   // Add database specific config info
-  connectionObj.waitForConnections = true
-  connectionObj.connectionLimit = 10
-  connectionObj.queueLimit = 0
-  pool = mysql.createPool(connectionObj)
+  connectionObj.waitForConnections = true; // If pool empty,  queue requests
+  connectionObj.connectionLimit = 10;      // Max concurrent connections - all created immediately 
+  connectionObj.queueLimit = 0;            // If queuing, drop requests beyond this. 0=infinity
+  pool = mysql.createPool(connectionObj);
 }
 
 // General query function to avoid having one for every query
@@ -44,26 +44,26 @@ async function isConnected() {
   }
 }
 
-// Just get all rows from the names table
+// Just get all rows from the name table
 async function getNames() {
   try {
-    const results = await queryDatabase('SELECT * FROM names');
+    const results = await queryDatabase('SELECT * FROM name');
     return results;
 
   } catch (err) {
     console.error('Error in running queries:', err.message);
-    throw err; 
+    throw err;
   }
 }
 
 // Calculate the average age of the class members just for the sake of demo
 async function getMeanAge() {
   try {
-        const result = await queryDatabase('SELECT AVG(age) AS total_age FROM names');
-        return result[0].total_age;
-    } catch (err) {
-        throw err;
-    }
+    const [result] = await queryDatabase('SELECT ROUND(AVG(age),1) AS total_age FROM name');
+    return result.total_age;
+  } catch (err) {
+    throw err;
+  }
 }
 
 // Export an object to make all relevant functions available - not all of them
