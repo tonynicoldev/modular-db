@@ -4,9 +4,10 @@ let pool // pool has file scope
 function createConnectionPool() {
   const connectionObj = {
     host: process.env.HOST_NAME,
-    user: process.env.USER_NAME,
-    password: process.env.PASSWORD,
-    database: process.env.DATABASE,
+    user: process.env.MYSQL_USER,
+    password: process.env.MYSQL_PASSWORD,
+    database: process.env.MYSQL_DATABASE,
+    port: process.env.MYSQL_CONTAINER_PORT
   }
 
   // Add database specific config info

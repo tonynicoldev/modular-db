@@ -1,12 +1,12 @@
 # Names domain endpoints
 ### Get all names from the names route
-GET http://localhost:3000/api/names
+GET http://localhost:3000/api/people/names
 
 ### Get mean of all ages in the table in names route
-GET http://localhost:3000/api/names/ages/mean
+GET http://localhost:3000/api/people/ages/mean
 
 ### Get names domain message just for the sake of adding another route
-GET http://localhost:3000/api/names/message
+GET http://localhost:3000/api/people/message
 
 
 # System domain endpoints

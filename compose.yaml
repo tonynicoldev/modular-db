@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.4    # No tag so latest will be used
+    container_name: mysql
+    restart: unless-stopped # If it crashes, restart it unless it was me that stopped it
+    env_file:
+      - .env # All config we need for this container is in here
+    ports:
+      - ${MYSQL_CONTAINER_PORT}:${MYSQL_PORT}
+
+    volumes:
+      - mysql:/var/lib/mysql # Persist database data outside the container. 
+      # ***** Change bind mount path when deploying to remote *******
+      #  - /home/tony/dbinit:/docker-entrypoint-initdb.d  # Dest dir on the remote (has to be absolute path)
+      - ./db:/docker-entrypoint-initdb.d 
+
+ # Named volumes should also be declared here. Making it global enables use by other services and can specify storage type
+volumes:
+  mysql:
